@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Procuro — Quem procura, acha.</title>
 <meta name="description" content="Procuro — Poste o que procura. Quem tem, responde. Marketplace reverso de produtos e serviços no Brasil.">
+<meta name="theme-color" content="#16a34a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -49,5 +52,12 @@
 </footer>
 
 <script src="/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
