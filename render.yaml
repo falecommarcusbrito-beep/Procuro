@@ -1,0 +1,41 @@
+# Render — serviço web do Procuro (plano gratuito)
+# ATENÇÃO: o plano gratuito do Render NÃO aceita disco persistente.
+# O validador do Blueprint rejeita o bloco `disk:` no plano free, e o sistema
+# de arquivos é efêmero: o banco SQLite e as fotos enviadas são APAGADOS a
+# cada reinício, redeploy ou hibernação do serviço (ele dorme após ~15 min sem uso).
+# Ou seja: no plano free o app funciona, mas contas, pedidos e fotos se perdem
+# quando o serviço reinicia. Veja o README ("Limites do plano gratuito") para
+# as alternativas: plano Starter pago (com disco) ou Turso/Neon (gratuitos).
+services:
+  - type: web
+    name: procuro
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Sem disco no plano free: o banco fica no sistema de arquivos efêmero.
+      # Para persistir, suba para o plano Starter e use o bloco de disco abaixo.
+      # - key: DATA_DIR
+      #   value: /data
+      # Descomente e preencha depois de criar o app no Render (ou configure no painel):
+      # - key: SMTP_HOST
+      #   sync: false
+      # - key: SMTP_PORT
+      #   value: "587"
+      # - key: SMTP_USER
+      #   sync: false
+      # - key: SMTP_PASS
+      #   sync: false
+      # - key: SMTP_FROM
+      #   sync: false
+      # - key: BASE_URL
+      #   sync: false
+    # --- Para persistir os dados (plano Starter, pago, ~US$ 7/mês) ---
+    # 1. Troque `plan: free` por `plan: starter` acima.
+    # 2. Descomente o bloco abaixo e a variável DATA_DIR acima.
+    # disk:
+    #   name: procuro-data
+    #   mountPath: /data
+    #   sizeGB: 1

@@ -1,0 +1,19 @@
+{
+  "name": "procuro",
+  "version": "1.0.0",
+  "description": "Procuro — marketplace reverso: poste o que procura, quem tem responde.",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16"
+  }
+}

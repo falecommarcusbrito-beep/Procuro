@@ -1,0 +1,11 @@
+# Procuro — Dockerfile
+FROM node:24-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY . .
+ENV NODE_ENV=production
+ENV DATA_DIR=/data
+RUN mkdir -p /data/uploads
+EXPOSE 3000
+CMD ["node", "server.js"]
